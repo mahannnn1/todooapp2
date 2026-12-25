@@ -15,6 +15,7 @@ def get_tasks(request):
             'description': task.description or '',
             'status': 'انجام‌شده' if task.status else 'انجام‌نشده',
             'status_value': task.status,
+            'priority': task.priority,
             'created_at': task.created_at.strftime('%Y-%m-%d %H:%M')
         } for task in tasks]
         
@@ -31,6 +32,7 @@ def create_task(request):
         data = json.loads(request.body)
         title = data.get('title', '').strip()
         description = data.get('description', '').strip()
+        priority = data.get('priority', 'Medium')
         
         if not title:
             return JsonResponse({
@@ -52,11 +54,13 @@ def create_task(request):
                 'message': 'توضیحات نمی‌تواند بیشتر از 300 کاراکتر باشد',
                 'errors': {'description': 'توضیحات نمی‌تواند بیشتر از 300 کاراکتر باشد'}
             }, status=400)
-
+        if priority not in ['Low', 'Medium', 'High']:
+            priority = 'Medium'
         task = Task.objects.create(
             title=title, 
             description=description if description else None, 
-            status=False
+            status=False,
+            priority=priority
         )
         
         return JsonResponse({
@@ -69,6 +73,7 @@ def create_task(request):
                     'description': task.description or '',
                     'status': 'انجام‌نشده',
                     'status_value': False,
+                    'priority': task.priority,
                     'created_at': task.created_at.strftime('%Y-%m-%d %H:%M')
                 }
             }
@@ -94,6 +99,7 @@ def update_task(request, task_id):
         data = json.loads(request.body)
         title = data.get('title', '').strip()
         description = data.get('description', '').strip()
+        priority = data.get('priority', 'Medium')
         
         if not title:
             return JsonResponse({
@@ -115,10 +121,12 @@ def update_task(request, task_id):
                 'message': 'توضیحات نمی‌تواند بیشتر از 300 کاراکتر باشد',
                 'errors': {'description': 'توضیحات نمی‌تواند بیشتر از 300 کاراکتر باشد'}
             }, status=400)
-        
+        if priority not in ['Low', 'Medium', 'High']:
+            priority = 'Medium'
         task.title = title
         task.description = description if description else None
         task.save()
+        task.priority = priority
         
         return JsonResponse({
             'success': True,
@@ -130,6 +138,7 @@ def update_task(request, task_id):
                     'description': task.description or '',
                     'status': 'انجام‌شده' if task.status else 'انجام‌نشده',
                     'status_value': task.status,
+                    'priority': task.priority,
                     'created_at': task.created_at.strftime('%Y-%m-%d %H:%M')
                 }
             }
@@ -189,6 +198,7 @@ def toggle_complete(request, task_id):
                     'description': task.description or '',
                     'status': 'انجام‌شده' if task.status else 'انجام‌نشده',
                     'status_value': task.status,
+                    'priority': task.priority,
                     'created_at': task.created_at.strftime('%Y-%m-%d %H:%M')
                 }
             }

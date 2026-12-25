@@ -22,7 +22,12 @@ class Task(models.Model):
     
     status = models.BooleanField(default=False, verbose_name="وضعیت انجام")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="زمان ایجاد")
-
+    PRIORITY_CHOICES = [
+        ('Low', 'Low'),
+        ('Medium', 'Medium'),
+        ('High', 'High'),
+    ]
+    priority = models.CharField(max_length=10, choices=PRIORITY_CHOICES, default='Medium', verbose_name="اولویت")
     class Meta:
         db_table = 'tasks'
         ordering = ['-created_at']
