@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برنامه مدیریت وظایف (اسپرینت ۱ و ۲)</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app_container">
+        <main class="main_content">
+            <header class="header">
+                <h1>فهرست وظایف من</h1>
+            </header>
+
+            <section class="create_task_section">
+                <input type="text" id="task_title_input" placeholder="عنوان وظیفه (الزامی)" maxlength="200">
+                <input type="text" id="task_description_input" placeholder="توضیحات (اختیاری - حداکثر ۳۰۰ کاراکتر)" maxlength="300">
+                <button id="create_task_btn">+</button>
+            </section>
+            
+            <div id="task_error" class="error_message"></div>
+
+            <section class="task_list_section">
+                <ul id="task_list"></ul>
+                <div class="lock_message" id="empty_message" style="display: none;">
+                    هنوز هیچ وظیفه‌ای ثبت نشده است.
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/js/validators.js"></script>
+    <script src="/static/js/utils.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

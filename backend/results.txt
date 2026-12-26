@@ -1,0 +1,37 @@
+==================================================
+AUTOMATED TESTS - Todo App API
+==================================================
+
+1. Test Create Task:
+   Result: {'success': True, 'message': 'وظیفه با موفقیت ایجاد شد', 'data': {'task': {'id': 17, 'title': 'Test Task', 'description': 'Test Description', 'status': 'انجام\u200cنشده', 'status_value': False, 'created_at': '2026-12-21 20:20'}}}
+
+2. Test Get Tasks:
+   Result: {'success': True, 'data': {'tasks': [{'id': 17, 'title': 'Test Task', 'description': 'Test Description', 'status': 'انجام\u200cنشده', 'status_value': False, 'created_at': '2026-12-21 20:20'}, {'id': 14, 'title': '11111', 'description': '11111', 'status': 'انجام\u200cنشده', 'status_value': False, 'created_at': '2026-12-21 20:08'}, {'id': 4, 'title': '2222', 'description': '2222', 'status': 'انجام\u200cشده', 'status_value': True, 'created_at': '2026-11-26 21:33'}, {'id': 3, 'title': '2yyyyy', 'description': '', 'status': 'انجام\u200cنشده', 'status_value': False, 'created_at': '2026-11-07 10:30'}, {'id': 1, 'title': 'خرید نان', 'description': 'از نانوایی محله', 'status': 'انجام\u200cنشده', 'status_value': False, 'created_at': '2026-11-07 10:29'}], 'count': 5}}
+
+3. Test Create with Empty Title:
+   Result: {'success': False, 'message': 'عنوان وظیفه نمی\u200cتواند خالی باشد', 'errors': {'title': 'عنوان وظیفه نمی\u200cتواند خالی باشد'}}
+
+4. Test Create with Long Title:
+   Result: {'success': False, 'message': 'عنوان وظیفه نمی\u200cتواند بیشتر از 200 کاراکتر باشد', 'errors': {'title': 'عنوان وظیفه نمی\u200cتواند بیشتر از 200 کاراکتر باشد'}}
+
+5. Test Create with Long Description:
+   Result: {'success': False, 'message': 'توضیحات نمی\u200cتواند بیشتر از 300 کاراکتر باشد', 'errors': {'description': 'توضیحات نمی\u200cتواند بیشتر از 300 کاراکتر باشد'}}
+
+6. Test Update Task (ID: 17):
+   Result: {'success': True, 'message': 'وظیفه با موفقیت ویرایش شد', 'data': {'task': {'id': 17, 'title': 'Updated Task', 'description': 'Updated Desc', 'status': 'انجام\u200cنشده', 'status_value': False, 'created_at': '2026-12-21 20:20'}}}
+
+7. Test Toggle Task (ID: 17):
+   Result: {'success': True, 'message': 'وضعیت وظیفه تغییر کرد', 'data': {'task': {'id': 17, 'title': 'Updated Task', 'description': 'Updated Desc', 'status': 'انجام\u200cشده', 'status_value': True, 'created_at': '2026-12-21 20:20'}}}
+
+8. Test Delete Task (ID: 17):
+   Result: {'success': True, 'message': 'وظیفه با موفقیت حذف شد'}
+
+9. Test Update Nonexistent Task:
+   Result: {'success': False, 'message': 'وظیفه مورد نظر یافت نشد'}
+
+10. Test Delete Nonexistent Task:
+   Result: {'success': False, 'message': 'وظیفه مورد نظر یافت نشد'}
+
+==================================================
+All automated tests completed!
+==================================================
