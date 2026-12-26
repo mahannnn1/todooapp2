@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
     create_task_btn = document.getElementById("create_task_btn");
     task_title_input = document.getElementById("task_title_input");
     task_description_input = document.getElementById("task_description_input");
+    task_priority_input = document.getElementById("task_priority_input");
     task_list = document.getElementById("task_list");
     task_error = document.getElementById("task_error");
     empty_message = document.getElementById("empty_message");
@@ -13,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     create_task_btn.addEventListener("click", async () => {
         const title = task_title_input.value.trim();
         const description = task_description_input.value.trim();
+        const priority = task_priority_input.value;
         const validation = validateForm(title, description);
         if (!validation.valid) {
             showErrorUI(validation.errors.join('\n'));
@@ -27,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const response = await fetch(`${API_BASE_URL}/tasks/create/`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ title: title, description: description })
+                body: JSON.stringify({ title: title, description: description, priority: priority })
             });
             
             const data = await response.json();
@@ -35,6 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (data.success) {
                 task_title_input.value = "";
                 task_description_input.value = "";
+                task_priority_input.value = "Medium";
                 await loadTasks(); 
                 alert('✅ وظیفه با موفقیت ایجاد شد');
             } else {
@@ -85,6 +88,7 @@ function renderTasks() {
             <input type="checkbox" class="task_checkbox" ${task.status_value ? "checked" : ""} data-id="${task.id}">
             <div class="task_content">
                 <h3 class="task_title">${escapeHtml(task.title)}</h3>
+                <span class="priority-badge priority-${task.priority}">${task.priority}</span>
                 ${task.description ? `<p class="task_description">${escapeHtml(task.description)}</p>` : ''}
                 <div class="task_meta">
                     <span>شناسه: ${task.id}</span>
@@ -180,21 +184,24 @@ async function showUpdateTaskModal(taskId) {
     const newDescription = prompt("ویرایش توضیحات:", task.description || "");
     if (newDescription === null) return;
     
+    const newPriority = prompt("ویرایش اولویت (Low, Medium, High):", task.priority || "Medium");
+    if (newPriority === null) return;
+
     const validation = validateForm(newTitle.trim(), newDescription.trim());
     if (!validation.valid) {
         showErrorUI(validation.errors.join('\n'));
         return;
     }
     
-    await updateTask(taskId, newTitle.trim(), newDescription.trim());
+    await updateTask(taskId, newTitle.trim(), newDescription.trim(), newPriority.trim());
 }
 
-async function updateTask(taskId, title, description) {
+async function updateTask(taskId, title, description, priority) {
     try {
         const response = await fetch(`${API_BASE_URL}/tasks/${taskId}/update/`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ title: title, description: description })
+            body: JSON.stringify({ title: title, description: description, priority: priority })
         });
         
         const data = await response.json();
